@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schema.doxl.ch/latest/manifest.json",
+  "title": "PK21 EDB",
+  "forms": [
+    {
+      "title": "Beobachtungsprotokoll",
+      "schema": "./observations.form.json"
+    }
+  ]
+}
