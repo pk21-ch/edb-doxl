@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "expert": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Name des/der Hauptexperten/in"
+    },
+    "candidate": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Name des/der Kandidat/in"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Titel der Prüfung"
+    }
+  },
+  "required": [
+    "expert",
+    "candidate",
+    "title"
+  ]
+}

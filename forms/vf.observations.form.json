@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "supervisor": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Name des/der Vorgesetzten"
+    },
+    "candidate": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Name des/der Kandidat/in"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Titel der IPA"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Zeitpunkt der Beobachtung"
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 5,
+            "description": "Beschreibung der Beobachtung"
+          }
+        },
+        "required": [
+          "timestamp",
+          "observation"
+        ]
+      }
+    }
+  },
+  "required": [
+    "supervisor",
+    "candidate",
+    "title"
+  ]
+}

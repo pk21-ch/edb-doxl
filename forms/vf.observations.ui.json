@@ -1,0 +1,45 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "label": "Vorgesetzter",
+      "scope": "#/properties/supervisor"
+    },
+    {
+      "type": "Control",
+      "label": "Kandidat/in",
+      "scope": "#/properties/candidate"
+    },
+    {
+      "type": "Control",
+      "label": "Titel",
+      "scope": "#/properties/title"
+    },
+    {
+      "type": "Control",
+      "label": "Beobachtungen",
+      "scope": "#/properties/observations",
+      "options": {
+        "detail": {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "label": "Zeitpunkt",
+              "scope": "#/properties/timestamp"
+            },
+            {
+              "type": "Control",
+              "label": "Beobachtung",
+              "scope": "#/properties/observation",
+              "options": {
+                "multiline": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
