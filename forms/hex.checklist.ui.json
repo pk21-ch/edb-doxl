@@ -3,36 +3,33 @@
   "elements": [
     {
       "type": "Control",
-      "label": "Hauptexperte/in",
       "scope": "#/properties/expert"
     },
     {
       "type": "Control",
-      "label": "Kandidat/in",
       "scope": "#/properties/candidate"
     },
     {
       "type": "Control",
-      "label": "Titel",
       "scope": "#/properties/title"
     },
     {
       "type": "Group",
       "label": "Vorbereitung",
+      "options": {
+        "description": "Während der Vorbereitungsphase wird die Aufgabenbeschreibung vom Validierungsexperten betreut. Er ist in Kontakt mit dem Kandidaten, der verantwortlichen Fachkraft und dem Berufsbildner."
+      },
       "elements": [
         {
           "type": "Control",
-          "label": "Auswahl des Kandidaten",
           "scope": "#/properties/preparation/properties/selectionOfCandidate"
         },
         {
           "type": "Control",
-          "label": "Beteiligung an der Validierung",
           "scope": "#/properties/preparation/properties/engageInValidation"
         },
         {
           "type": "Control",
-          "label": "Verfügbarkeit prüfen",
           "scope": "#/properties/preparation/properties/checkAvailability"
         }
       ]
@@ -40,11 +37,727 @@
     {
       "type": "Group",
       "label": "Vor dem Start der IPA",
+      "options": {
+        "description": "Mit der Freigabe durch den Validierungsexperten wirst du gegenüber dem Kandidaten und dem Lehrbetrieb zum verantwortlichen Hauptexperten. Der Kandidat muss sich nun auf dich als Betreuer seiner IPA verlassen können. Achte darauf, dass du für den Kandidaten erreichbar bist."
+      },
       "elements": [
         {
           "type": "Control",
+          "scope": "#/properties/beforeStart/properties/communication"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/beforeStart/properties/welcomeMessage"
+        },
+        {
+          "type": "Group",
           "label": "Koordination der Besuchstermine",
-          "scope": "#/properties/beforeStart/properties/coordinateMeetings"
+          "options": {
+            "description": "Vereinbare den 1. Besuchstermin mit der verantwortlichen Fachkraft und dem Kandidaten, am besten für den 2. oder 3. Tag der IPA. Vielleicht kannst du auch schon die weiteren Besuchstermine abmachen. Trage alle Besuchstermine in PKOrg ein. Berücksichtige dabei auch die Verfügbarkeit vom NEX."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/beforeStart/properties/coordinateMeetings/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/beforeStart/properties/coordinateMeetings/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/beforeStart/properties/ipaSchedule"
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Erster Besuchstermin",
+      "options": {
+        "description": "Denke daran, dass du bei deinen Besuchen die kantonale Prüfungskommission vertrittst. Korrektes Auftreten, Höflichkeit, Geduld und Pünktlichkeit setzen wir für diese Arbeit voraus. Dein Amt erfordert aber auch Vertraulichkeit und Verschwiegenheit. Bereite dich auf den Besuch vor. Mache während dem Besuch Notizen."
+      },
+      "elements": [
+        {
+          "type": "Group",
+          "label": "Vorstellungsrunde",
+          "options": {
+            "description": "Beginne das Gespräch mit einer Vorstellungsrunde. Gebe in erster Linie dem Kandidaten und der verantwortlichen Fachkraft Gelegenheit, sich vorzustellen. Beantworte aber auch Fragen zu deiner Person und zu deinem Arbeitgeber."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/introductions/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/introductions/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Rollen",
+          "options": {
+            "description": "Stelle die Rollen der an der IPA beteiligten Personen (Kandidat, VF, HEX, NEX, CEX) vor. Erinnere die verantwortliche Fachkraft daran, dass du nun ihr Partner bei der Betreuung des Kandidaten bist."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/roles/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/roles/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/firstVisit/properties/importantDocuments"
+        },
+        {
+          "type": "Group",
+          "label": "Arbeitsplatz",
+          "options": {
+            "description": "Achte auf die Infrastruktur und das Umfeld. Arbeitet der Kandidat an seinem üblichen Arbeitsplatz? Ist ein ungestörtes Arbeiten möglich? Hat der Kandidat neben der IPA keine anderen Aufgaben zu erfüllen?"
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/workplace/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/workplace/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Material und Vorarbeiten",
+          "options": {
+            "description": "Sind die Voraussetzungen für die Durchführung der IPA gemäss Aufgabenstellung erfüllt? Ist das Material, sind Installationen und Infrastruktur vorhanden und bereit? Sind die deklarierten Vorarbeiten erfolgreich abgeschlossen?"
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/materialAndPreparation/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/materialAndPreparation/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Gemeinsames Verständnis der Aufgabe",
+          "options": {
+            "description": "Hat der Kandidat die Aufgabe verstanden? Lasse dir die Aufgabenstellung in Form und Umfang nochmals vom Kandidaten bestätigen. Lese auch die Diskussion aus der Validierung nochmals durch und kläre offene Fragen."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/sharedTaskUnderstanding/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/sharedTaskUnderstanding/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Zeitplan besprechen",
+          "options": {
+            "description": "Kontrolliere, ob der Kandidat den Zeitplan für die IPA erstellt und als .pdf-Datei auf PKOrg hochgeladen hat. Lasse dir den Zeitplan durch den Kandidaten erklären."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/discussSchedule/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/discussSchedule/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Bewertungskriterien",
+          "options": {
+            "description": "Bespreche die Bewertungskriterien. Du findest die für diese IPA zusammengestellten Kriterien in der detaillierten Aufgabenstellung. Ein gemeinsames Verständnis ist Vorbedingung für eine reibungslose Bewertung."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/assessmentCriteria/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/assessmentCriteria/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Fragen und Probleme",
+          "options": {
+            "description": "Weise darauf hin, dass sich der Kandidat für alle Fragen und Eventualitäten, z.B. Probleme mit Hard- oder Software sowie Krankheit, an die VF und auch an dich wenden muss."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/questionsAndProblems/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/questionsAndProblems/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Nächste Schritte",
+          "options": {
+            "description": "Bespreche die weiteren Termine. Der zweite Besuchstermin sollte in der zweiten Hälfte der Facharbeit stattfinden. Der dritte Besuchstermin findet idealerweise etwa eine bis zwei Wochen nach Abgabe der IPA-Dokumentation statt. Trage alle Termine auf PKOrg ein, erkläre die Erreichbarkeit und weise auf die Kommunikation über PKOrg hin."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/nextSteps/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firstVisit/properties/nextSteps/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/firstVisit/properties/assignmentToSupervisor"
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Zweiter Besuch",
+      "options": {
+        "description": "Bereite dich auf den zweiten Besuch vor und verschaffe dir ein Bild vom Fortschritt, der Dokumentation, den Arbeitsartefakten und der Vorbereitung des dritten Besuchstermins."
+      },
+      "elements": [
+        {
+          "type": "Group",
+          "label": "Vorbereitung für zweiten Besuch",
+          "options": {
+            "description": "Bereite einige Fragen vor. Sie sollen dir unter anderem ein Bild vermitteln, wie weit die Arbeit fortgeschritten ist."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/preparation/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/preparation/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Situation, Probleme und Hilfestellungen",
+          "options": {
+            "description": "Frag nach, wie der Kandidat den Stand und die Situation einschätzt, ob das Ziel erreicht werden kann, welche Probleme aufgetaucht und wo Hilfestellungen notwendig waren. Notiere deinen Fortschrittseindruck."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/situationProblemsSupport/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/situationProblemsSupport/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Interaktionen",
+          "options": {
+            "description": "Frag nach, welche Interaktionen mit dem Team stattgefunden haben. Wurde der Austausch in Notizen oder Protokollen festgehalten?"
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/interactions/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/interactions/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Dokumentation, Zeitplan, Arbeitsjournal",
+          "options": {
+            "description": "Schaue dir den Stand der Dokumentation an. Wie wird der Zeitplan eingehalten? Wie wird das Arbeitsjournal geführt? Ist es täglich nachgeführt? Lass dir erklären, was noch offen ist."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/documentationScheduleJournal/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/documentationScheduleJournal/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Sicherung der Arbeitsartefakte",
+          "options": {
+            "description": "Lass dir zeigen, wie das regelmässige Backup der Dokumentation gelöst wurde, wie Dokumentversionen identifiziert und wiederhergestellt werden und wie andere Artefakte gesichert sind."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/backupArtifacts/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/backupArtifacts/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Stand der Arbeiten, Fachfragen",
+          "options": {
+            "description": "Lasse dir den Stand der Arbeiten erklären und zeigen. Verwickle den Kandidaten in ein ungezwungenes Fachgespräch, stelle Fragen zum fachlichen Inhalt und mache Notizen dazu."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/workStatusQuestions/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/workStatusQuestions/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Erwartungen",
+          "options": {
+            "description": "Erkläre dem Kandidaten die Erwartungen an den IPA-Bericht. Beachte Gliederung, Umfang, Schwerpunkte, Inhalte und die Vorgaben im QV-Leitfaden. Alle relevanten Programme und Scripts müssen vollständig im Anhang enthalten sein."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/expectations/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/expectations/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Vorbereitung dritter Besuchstermin",
+          "options": {
+            "description": "Erkläre die Organisation und den Ablauf der Präsentation, Demo und des Fachgesprächs. Kläre Ort, Durchführungsadresse auf PKOrg und den Zugang für alle Beteiligten, auch den NEX."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/thirdVisitPreparation/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/thirdVisitPreparation/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Abgabetermin",
+          "options": {
+            "description": "Mache den Kandidaten auf den Abgabetermin aufmerksam. Bei Problemen frühzeitig vor dem Abgabetermin bei VF und HEX eskalieren."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/submissionDate/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/submissionDate/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Bewertung der Dokumentation durch die VF",
+          "options": {
+            "description": "Erinnere die verantwortliche Fachkraft daran, Arbeit und IPA-Bericht vor der Präsentation zu bewerten, den Bewertungsvorschlag mit Begründung auf PKOrg einzutragen und zu bestätigen. Vereinbare einen Termin und kläre Fragen zu den Kriterien."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/supervisorAssessment/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/supervisorAssessment/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Themenvorschläge für Fachfragen",
+          "options": {
+            "description": "Bitte die verantwortliche Fachkraft, ca. 3-4 IPA-bezogene Fachfragen vorzubereiten und auf PKOrg hochzuladen. Vereinbare den Termin und weise darauf hin, dass der Kandidat die Fragen nicht sehen darf."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/questionSuggestions/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/secondVisit/properties/questionSuggestions/properties/comment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Zwischenfälle",
+      "options": {
+        "description": "Zwischenfälle müssen vom Kandidaten oder von der verantwortlichen Fachkraft umgehend dem Hauptexperten gemeldet werden. Es ist wichtig, dass alle Zwischenfälle lückenlos über die History und ggf. Anhänge dokumentiert sind."
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/interruptions",
+          "options": {
+            "multiline": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Bis zur Präsentation",
+      "options": {
+        "description": "Nehme dir Zeit, den IPA-Bericht durchzulesen. Denke daran, es muss einem Bericht einer ausgebildeten Fachkraft entsprechen. Achte beim Lesen auf mögliche Themen für die Fachfragen."
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/beforePresentation/properties/assessmentPartsOneAndTwo"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/beforePresentation/properties/prepareTechnicalDiscussion"
+        },
+        {
+          "type": "Group",
+          "label": "Fachthemen aneignen",
+          "options": {
+            "description": "Informiere dich, falls nötig zusätzlich zu den Themen der IPA, besonders wenn du bei den Besuchsterminen zu wenig fachsimpeln konntest."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/beforePresentation/properties/learnTechnicalTopics/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/beforePresentation/properties/learnTechnicalTopics/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/beforePresentation/properties/clarifyDeputyRole"
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Präsentation, Demonstration und Fachgespräch",
+      "options": {
+        "description": "Beachte, dass dieser Tag gerade für den Kandidaten ein spezieller Tag ist. Verleihe dem Anlass ruhig etwas Würdevolles. Sei pünktlich. Der Hauptexperte leitet durch diesen Anlass."
+      },
+      "elements": [
+        {
+          "type": "Group",
+          "label": "Begrüssung",
+          "options": {
+            "description": "Eröffne den dritten Besuchstermin als Teil der offiziellen Abschlussprüfung und stelle die Teilnehmenden so weit nötig vor."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/welcome/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/welcome/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Gesundheit",
+          "options": {
+            "description": "Frage den Kandidaten zu Beginn, ob er gesund und in der Lage ist, die Prüfung zu absolvieren. Protokolliere das Ergebnis und auftretende Probleme. Bei Problemen ist die Prüfung abzubrechen und ein Arztzeugnis einzufordern."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/health/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/health/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/presentation/properties/criteriaCatalog"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/presentation/properties/presentation"
+        },
+        {
+          "type": "Group",
+          "label": "Beobachtungen zur Präsentation",
+          "options": {
+            "description": "Beachte die Leitfragen im Teil 3 des Kriterienkatalogs. Achte auf Aufbau, Inhalt, Dauer, Einsatz der Mittel und Vortragsstil. Mache dir Notizen."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/presentationObservations/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/presentationObservations/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Demonstration",
+          "options": {
+            "description": "Leite nach der Präsentation in die Demonstration über. Während der obligatorischen Demo darfst du spontan Fragen stellen, ohne den Ablauf zu stören."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/demonstration/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/demonstration/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Beobachtungen zur Demonstration",
+          "options": {
+            "description": "Beachte die Leitfragen im Teil 3 des Kriterienkatalogs. Achte auf Aufbau und Inhalt der Demonstration und mache dir Notizen."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/demonstrationObservations/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/presentation/properties/demonstrationObservations/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/presentation/properties/transitionToDiscussion"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/presentation/properties/technicalDiscussion"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/presentation/properties/uploadPresentation"
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Bewertung",
+      "options": {
+        "description": "Die Bewertung muss unmittelbar im Anschluss an das Fachgespräch stattfinden. An der Sitzung nehmen nur noch die verantwortliche Fachkraft und die Experten teil. Das Ziel ist es, eine Note zu finden, mit welcher die Experten und die verantwortliche Fachkraft einverstanden sind."
+      },
+      "elements": [
+        {
+          "type": "Group",
+          "label": "Gesamteindruck",
+          "options": {
+            "description": "Frage die verantwortliche Fachkraft zuerst nach dem Gesamteindruck."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/overallImpression/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/overallImpression/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Teil 3 auswerten",
+          "options": {
+            "description": "Werte Präsentation, Demonstration und Fachgespräch aus. Ordne die Dialoge den Kriterien zu, ergänze Notizen und halte fehlende oder nicht korrekt beantwortete Erwartungen fest."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/assessPartThree/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/assessPartThree/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Bewertung Teil 1 und 2 vergleichen und konsolidieren",
+          "options": {
+            "description": "Besprecht die Bewertung von Teil 1 und 2. Fokussiere unterschiedliche Bewertungen und frage den Nebenexperten nach seiner Meinung."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/consolidatePartsOneAndTwo/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/consolidatePartsOneAndTwo/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/assessment/properties/completeAssessmentGrid"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/assessment/properties/agreement"
+        },
+        {
+          "type": "Group",
+          "label": "Rechtzeitige Abgabe des Berichts",
+          "options": {
+            "description": "Stelle fest, ob der Bericht rechtzeitig hochgeladen wurde. Ansonsten informiere den CEX und beachte den Notenabzug nach Vorgaben der Prüfungsleitung."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/timelyReport/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/timelyReport/properties/comment"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/assessment/properties/uploadDocuments"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/assessment/properties/keepGradeConfidential"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/assessment/properties/confidentiality"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/assessment/properties/thanks"
+        },
+        {
+          "type": "Group",
+          "label": "Austausch mit Nebenexperte",
+          "options": {
+            "description": "Besprich dich nach Verabschiedung der verantwortlichen Fachkraft mit dem NEX über den Ablauf des Prüfungstages und mögliche Beobachtungen."
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/debriefDeputy/properties/completed"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/assessment/properties/debriefDeputy/properties/comment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Abschluss",
+      "options": {
+        "description": "Die Prüfungsleitung ist dir dankbar, wenn du die folgenden Arbeiten umgehend erledigst."
+      },
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/submit/properties/lateSubmission"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/submit/properties/companyRemarks"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/submit/properties/disagreement"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/submit/properties/digitizeDocuments"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/submit/properties/questions"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/submit/properties/secrecy"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/submit/properties/invoice"
         }
       ]
     }

@@ -5,16 +5,19 @@
     "expert": {
       "type": "string",
       "minLength": 3,
+      "title": "Hauptexperte/in",
       "description": "Name des/der Hauptexperten/in"
     },
     "candidate": {
       "type": "string",
       "minLength": 3,
+      "title": "Kandidat/in",
       "description": "Name des/der Kandidat/in"
     },
     "title": {
       "type": "string",
       "minLength": 5,
+      "title": "Titel",
       "description": "Titel der Prüfung"
     },
     "preparation": {
@@ -22,34 +25,637 @@
       "properties": {
         "selectionOfCandidate": {
           "type": "boolean",
-          "description": "Wähle die IPA sorgfältig aus. Es ist optimal und wird von der verantwortlichen Fachkraft geschätzt, wenn du als Experte einen Bezug zum Thema der Arbeit hast. Beachte zudem die Ausstands-Regeln."
+          "description": "Wähle die IPA sorgfältig aus. Es ist optimal und wird von der verantwortlichen Fachkraft geschätzt, wenn du als Experte einen Bezug zum Thema der Arbeit hast. Beachte zudem die Ausstands-Regeln.",
+          "title": "Auswahl des Kandidaten"
         },
         "engageInValidation": {
           "type": "boolean",
-          "description": "Beteilige dich aktiv an der Validierung. Lies die Aufgabenstellung sorgfältig durch und überlege, ob du den Erfüllungsgrad und die Qualität der Facharbeit beurteilen kannst. Der Validierungsexperte ist dankbar für deine Hinweise im PKOrg-Validations-Dialog (nicht in der History). Beachte die Netiquette!"
+          "description": "Beteilige dich aktiv an der Validierung. Lies die Aufgabenstellung sorgfältig durch und überlege, ob du den Erfüllungsgrad und die Qualität der Facharbeit beurteilen kannst. Der Validierungsexperte ist dankbar für deine Hinweise im PKOrg-Validations-Dialog (nicht in der History). Beachte die Netiquette!",
+          "title": "Beteiligung an der Validierung"
         },
         "checkAvailability": {
           "type": "boolean",
-          "description": "Bist du während der Durchführung der IPA verfügbar? Überprüfe ob die in der Planung der IPA aufgeführten Termine für dich passen und du nicht zBsp. durch Ferien abwesend bist. Das Verschieben der IPA ist keine Option."
+          "description": "Bist du während der Durchführung der IPA verfügbar? Überprüfe ob die in der Planung der IPA aufgeführten Termine für dich passen und du nicht zBsp. durch Ferien abwesend bist. Das Verschieben der IPA ist keine Option.",
+          "title": "Verfügbarkeit prüfen"
         }
       }
     },
     "beforeStart": {
       "type": "object",
       "properties": {
+        "communication": {
+          "type": "boolean",
+          "description": "Nutze für die Kommunikation die History auf PKORG, damit die Nachvollziehbarkeit gewährleistet ist. Schreibe dort deine Nachrichten oder hinterlasse Notizen zu Telefongesprächen. Vermische keine Sachverhalte. Formuliere verständlich, anständig und objektiv. Denk dran, dass Dritte die Nachricht lesen dürfen (z. B. bei der Akteneinsicht, bei Einsprachen und bei Rekursen).",
+          "title": "Kommunikation"
+        },
+        "welcomeMessage": {
+          "type": "boolean",
+          "description": "Begrüsse den Kandidaten und seine verantwortliche Fachkraft mit einem Eintrag in der History. Teile den Beteiligten mit, wer du bist, wie du erreichbar bist, dass sie sich bei Fragen an dich wenden sollen, informiere über deine nächsten Schritte und wünsche dem Kandidaten einen guten Start.",
+          "title": "Begrüssungsnachricht auf PKOrg"
+        },
         "coordinateMeetings": {
           "type": "object",
           "description": "Vereinbare den 1. Besuchstermin mit der verantwortlichen Fachkraft und dem Kandidaten, am besten für den 2. oder 3. Tag der IPA. Vielleicht kannst du auch schon die weiteren Besuchstermine abmachen. Trage alle Besuchstermine in PKOrg ein. Berücksichtige dabei auch die Verfügbarkeit vom NEX.",
           "properties": {
             "completed": {
               "type": "boolean",
-              "description": "Hast du die Termine für die IPA mit dem Kandidaten und den anderen Experten koordiniert?"
+              "description": "Hast du die Termine für die IPA mit dem Kandidaten und den anderen Experten koordiniert?",
+              "title": "Besuchstermine auf PKOrg eingetragen"
             },
             "comment": {
               "type": "string",
-              "description": "Kommentar zu den Koordinationen"
+              "description": "Kommentar zu den Koordinationen",
+              "title": "Kommentar zu den Koordinationen"
             }
           }
+        },
+        "ipaSchedule": {
+          "type": "boolean",
+          "description": "Fordere vom Kandidaten, dass er den IPA-Zeitplan vor dem ersten Besuch erstellt. Der Kandidat muss den IPA-Zeitplan als .pdf-Datei in die History auf PKOrg laden. Falls dies nicht möglich ist, soll er ihn per E-Mail an dich senden und du lädst ihn nach dem Besuchstermin auf PKOrg hoch. Der IPA-Zeitplan wird beim Besuchstermin angeschaut.",
+          "title": "IPA-Zeitplan"
+        }
+      }
+    },
+    "firstVisit": {
+      "type": "object",
+      "properties": {
+        "introductions": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Beginne das Gespräch mit einer Vorstellungsrunde. Gebe in erster Linie dem Kandidaten und der verantwortlichen Fachkraft Gelegenheit, sich vorzustellen. Beantworte aber auch Fragen zu deiner Person und zu deinem Arbeitgeber."
+        },
+        "roles": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Stelle die Rollen der an der IPA beteiligten Personen (Kandidat, VF, HEX, NEX, CEX) vor. Erinnere die verantwortliche Fachkraft daran, dass du nun ihr Partner bei der Betreuung des Kandidaten bist."
+        },
+        "importantDocuments": {
+          "type": "boolean",
+          "description": "Haben die verantwortliche Fachkraft und der Kandidat die Informationen der PK gelesen? Dazu gehören die beim Anmelden auf PKOrg bestätigten Dokumente, der QV-Leitfaden sowie Videos und QV-Termine der Prüfungskommission.",
+          "title": "Wichtige Dokumente"
+        },
+        "workplace": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Achte auf die Infrastruktur und das Umfeld. Arbeitet der Kandidat an seinem üblichen Arbeitsplatz? Ist ein ungestörtes Arbeiten möglich? Hat der Kandidat neben der IPA keine anderen Aufgaben zu erfüllen?"
+        },
+        "materialAndPreparation": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Sind die Voraussetzungen für die Durchführung der IPA gemäss Aufgabenstellung erfüllt? Ist das Material, sind Installationen und Infrastruktur vorhanden und bereit? Sind die deklarierten Vorarbeiten erfolgreich abgeschlossen?"
+        },
+        "sharedTaskUnderstanding": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Hat der Kandidat die Aufgabe verstanden? Lasse dir die Aufgabenstellung in Form und Umfang nochmals vom Kandidaten bestätigen. Lese auch die Diskussion aus der Validierung nochmals durch und kläre offene Fragen."
+        },
+        "discussSchedule": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Kontrolliere, ob der Kandidat den Zeitplan für die IPA erstellt und als .pdf-Datei auf PKOrg hochgeladen hat. Lasse dir den Zeitplan durch den Kandidaten erklären."
+        },
+        "assessmentCriteria": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Bespreche die Bewertungskriterien. Du findest die für diese IPA zusammengestellten Kriterien in der detaillierten Aufgabenstellung. Ein gemeinsames Verständnis ist Vorbedingung für eine reibungslose Bewertung."
+        },
+        "questionsAndProblems": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Weise darauf hin, dass sich der Kandidat für alle Fragen und Eventualitäten, z.B. Probleme mit Hard- oder Software sowie Krankheit, an die VF und auch an dich wenden muss."
+        },
+        "nextSteps": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Bespreche die weiteren Termine. Der zweite Besuchstermin sollte in der zweiten Hälfte der Facharbeit stattfinden. Der dritte Besuchstermin findet idealerweise etwa eine bis zwei Wochen nach Abgabe der IPA-Dokumentation statt. Trage alle Termine auf PKOrg ein, erkläre die Erreichbarkeit und weise auf die Kommunikation über PKOrg hin."
+        },
+        "assignmentToSupervisor": {
+          "type": "boolean",
+          "description": "Weise die verantwortliche Fachkraft darauf hin, dass der Kandidat sorgfältig bei der Arbeit beobachtet werden muss, und fordere sie auf, ein Protokoll zu führen. Wichtig sind Notizen zu Hilfestellungen, Vorgehen, Einsatz, Interaktionen und Arbeitszeiten.",
+          "title": "Auftrag an die VF"
+        }
+      }
+    },
+    "secondVisit": {
+      "type": "object",
+      "properties": {
+        "preparation": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Bereite einige Fragen vor. Sie sollen dir unter anderem ein Bild vermitteln, wie weit die Arbeit fortgeschritten ist."
+        },
+        "situationProblemsSupport": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Frag nach, wie der Kandidat den Stand und die Situation einschätzt, ob das Ziel erreicht werden kann, welche Probleme aufgetaucht und wo Hilfestellungen notwendig waren. Notiere deinen Fortschrittseindruck."
+        },
+        "interactions": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Frag nach, welche Interaktionen mit dem Team stattgefunden haben. Wurde der Austausch in Notizen oder Protokollen festgehalten?"
+        },
+        "documentationScheduleJournal": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Schaue dir den Stand der Dokumentation an. Wie wird der Zeitplan eingehalten? Wie wird das Arbeitsjournal geführt? Ist es täglich nachgeführt? Lass dir erklären, was noch offen ist."
+        },
+        "backupArtifacts": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Lass dir zeigen, wie das regelmässige Backup der Dokumentation gelöst wurde, wie Dokumentversionen identifiziert und wiederhergestellt werden und wie andere Artefakte gesichert sind."
+        },
+        "workStatusQuestions": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Lasse dir den Stand der Arbeiten erklären und zeigen. Verwickle den Kandidaten in ein ungezwungenes Fachgespräch, stelle Fragen zum fachlichen Inhalt und mache Notizen dazu."
+        },
+        "expectations": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Erkläre dem Kandidaten die Erwartungen an den IPA-Bericht. Beachte Gliederung, Umfang, Schwerpunkte, Inhalte und die Vorgaben im QV-Leitfaden. Alle relevanten Programme und Scripts müssen vollständig im Anhang enthalten sein."
+        },
+        "thirdVisitPreparation": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Erkläre die Organisation und den Ablauf der Präsentation, Demo und des Fachgesprächs. Kläre Ort, Durchführungsadresse auf PKOrg und den Zugang für alle Beteiligten, auch den NEX."
+        },
+        "submissionDate": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Mache den Kandidaten auf den Abgabetermin aufmerksam. Bei Problemen frühzeitig vor dem Abgabetermin bei VF und HEX eskalieren."
+        },
+        "supervisorAssessment": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Erinnere die verantwortliche Fachkraft daran, Arbeit und IPA-Bericht vor der Präsentation zu bewerten, den Bewertungsvorschlag mit Begründung auf PKOrg einzutragen und zu bestätigen. Vereinbare einen Termin und kläre Fragen zu den Kriterien."
+        },
+        "questionSuggestions": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Bitte die verantwortliche Fachkraft, ca. 3-4 IPA-bezogene Fachfragen vorzubereiten und auf PKOrg hochzuladen. Vereinbare den Termin und weise darauf hin, dass der Kandidat die Fragen nicht sehen darf."
+        }
+      }
+    },
+    "interruptions": {
+      "type": "string",
+      "title": "Beschreibung der Zwischenfälle"
+    },
+    "beforePresentation": {
+      "type": "object",
+      "properties": {
+        "assessmentPartsOneAndTwo": {
+          "type": "boolean",
+          "description": "Plausibilisiere die Bewertung der Teile 1 und 2 anhand des abgegebenen Berichts und der Eindrücke bei den Besuchsterminen. Trage nur Korrekturen zur Bewertung der VF auf PKOrg ein und begründe sie nachvollziehbar.",
+          "title": "Bewertung Bereich 1 und 2"
+        },
+        "prepareTechnicalDiscussion": {
+          "type": "boolean",
+          "description": "Bereite Gesprächsthemen für das Fachgespräch vor. Nutze das Formular auf PKOrg, berücksichtige die Vorschläge der verantwortlichen Fachkraft und notiere Beispiel-Antworten. Das Fachgespräch muss einen starken Bezug zur IPA haben.",
+          "title": "Fachgespräch vorbereiten"
+        },
+        "learnTechnicalTopics": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Informiere dich, falls nötig zusätzlich zu den Themen der IPA, besonders wenn du bei den Besuchsterminen zu wenig fachsimpeln konntest."
+        },
+        "clarifyDeputyRole": {
+          "type": "boolean",
+          "description": "Kläre die Rolle des Nebenexperten bei Präsentation, Demonstration, Fachgespräch und Bewertung. Falls kein Nebenexperte vorhanden ist oder Schwierigkeiten zu erwarten sind, wende dich an den Chefexperten.",
+          "title": "Rolle des Nebenexperten klären"
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "properties": {
+        "welcome": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Eröffne den dritten Besuchstermin als Teil der offiziellen Abschlussprüfung und stelle die Teilnehmenden so weit nötig vor."
+        },
+        "health": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Frage den Kandidaten zu Beginn, ob er gesund und in der Lage ist, die Prüfung zu absolvieren. Protokolliere das Ergebnis und auftretende Probleme. Bei Problemen ist die Prüfung abzubrechen und ein Arztzeugnis einzufordern."
+        },
+        "criteriaCatalog": {
+          "type": "boolean",
+          "description": "Halte den Kriterienkatalog bereit. Im Teil 3 findest du die Leitfragen zur Präsentation und Demonstration.",
+          "title": "Kriterienkatalog bereit halten"
+        },
+        "presentation": {
+          "type": "boolean",
+          "description": "Erkläre kurz, was für die Präsentation gilt, stelle keine Fragen währenddessen, übergib dem Kandidaten das Wort, wünsche ihm viel Erfolg und miss die Zeit.",
+          "title": "Präsentation"
+        },
+        "presentationObservations": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Beachte die Leitfragen im Teil 3 des Kriterienkatalogs. Achte auf Aufbau, Inhalt, Dauer, Einsatz der Mittel und Vortragsstil. Mache dir Notizen."
+        },
+        "demonstration": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Leite nach der Präsentation in die Demonstration über. Während der obligatorischen Demo darfst du spontan Fragen stellen, ohne den Ablauf zu stören."
+        },
+        "demonstrationObservations": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Beachte die Leitfragen im Teil 3 des Kriterienkatalogs. Achte auf Aufbau und Inhalt der Demonstration und mache dir Notizen."
+        },
+        "transitionToDiscussion": {
+          "type": "boolean",
+          "description": "Übernimm nach der Demonstration die Führung für das Fachgespräch. Nutze eine kurze Pause, um Dokumente bereitzumachen und mit dem Nebenexperten die Notizen zu klären.",
+          "title": "Übergang zum Fachgespräch"
+        },
+        "technicalDiscussion": {
+          "type": "boolean",
+          "description": "Führe das Fachgespräch als Hauptexperte, achte auf die Zeit, lasse nur den Kandidaten antworten und notiere die Qualität der Antworten. Das Ergebnis müssen 6 bewertbare Fachfragen sein.",
+          "title": "Durchführung des Fachgesprächs"
+        },
+        "uploadPresentation": {
+          "type": "boolean",
+          "description": "Bitte den Kandidaten, die Präsentation auf PKOrg hochzuladen. Erkläre, dass er bei der Bewertung nicht dabei sein darf und heute keine Note erfährt. Bedanke und verabschiede dich.",
+          "title": "Präsentation hochladen, Kandidat verabschieden"
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "overallImpression": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Frage die verantwortliche Fachkraft zuerst nach dem Gesamteindruck."
+        },
+        "assessPartThree": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Werte Präsentation, Demonstration und Fachgespräch aus. Ordne die Dialoge den Kriterien zu, ergänze Notizen und halte fehlende oder nicht korrekt beantwortete Erwartungen fest."
+        },
+        "consolidatePartsOneAndTwo": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Besprecht die Bewertung von Teil 1 und 2. Fokussiere unterschiedliche Bewertungen und frage den Nebenexperten nach seiner Meinung."
+        },
+        "completeAssessmentGrid": {
+          "type": "boolean",
+          "description": "Trage für jedes Kriterium eine nachvollziehbare Begründung ein und ergänze die Kommentare der VF. Die Punkte repräsentieren Gütestufen; erst die Summe ergibt einen Notenvorschlag.",
+          "title": "Bewertungsraster auf PKOrg ergänzen"
+        },
+        "agreement": {
+          "type": "boolean",
+          "description": "Tauscht euch aus, ob der Notenvorschlag den Erwartungen entspricht. HEX, NEX und VF müssen signieren. Bei Uneinigkeit entscheidet die Notenkonferenz.",
+          "title": "Einigkeit"
+        },
+        "timelyReport": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Stelle fest, ob der Bericht rechtzeitig hochgeladen wurde. Ansonsten informiere den CEX und beachte den Notenabzug nach Vorgaben der Prüfungsleitung."
+        },
+        "uploadDocuments": {
+          "type": "boolean",
+          "description": "Lade alle deine Notizen in den Dokumentenpool des Kandidaten auf PKOrg hoch. Achte darauf, dass VF und NEX dies ebenfalls erledigen.",
+          "title": "Unterlagen und Notizen auf PKOrg hochladen"
+        },
+        "keepGradeConfidential": {
+          "type": "boolean",
+          "description": "Mache die verantwortliche Fachkraft darauf aufmerksam, dass sie den Notenvorschlag dem Kandidaten nicht mitteilen darf.",
+          "title": "Notenvorschlag vertraulich behandeln"
+        },
+        "confidentiality": {
+          "type": "boolean",
+          "description": "Mache die verantwortliche Fachkraft darauf aufmerksam, dass alle Unterlagen vertraulich behandelt werden und im Kreis der Experten verbleiben.",
+          "title": "Vertraulichkeit"
+        },
+        "thanks": {
+          "type": "boolean",
+          "description": "Bedanke dich bei der verantwortlichen Fachkraft für ihren Einsatz und ermuntere sie, ebenfalls als Experte mitzuwirken.",
+          "title": "Danksagung"
+        },
+        "debriefDeputy": {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "title": "Erledigt"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Kommentar"
+            }
+          },
+          "description": "Besprich dich nach Verabschiedung der verantwortlichen Fachkraft mit dem NEX über den Ablauf des Prüfungstages und mögliche Beobachtungen."
+        }
+      }
+    },
+    "submit": {
+      "type": "object",
+      "properties": {
+        "lateSubmission": {
+          "type": "boolean",
+          "description": "Bei verspäteter Abgabe informiere zwingend den CEX.",
+          "title": "Verspätete Abgabe"
+        },
+        "companyRemarks": {
+          "type": "boolean",
+          "description": "Bei Bemerkungen zum Lehrbetrieb mache eine Notiz und kontaktiere den CEX.",
+          "title": "Bemerkungen zum Lehrbetrieb"
+        },
+        "disagreement": {
+          "type": "boolean",
+          "description": "Falls ihr euch bei der Bewertung nicht einig geworden seid, halte deine Notizen fest und lade sie auf PKOrg hoch.",
+          "title": "Uneinigkeit"
+        },
+        "digitizeDocuments": {
+          "type": "boolean",
+          "description": "Scanne nicht digitale IPA-Unterlagen ein und lade sie im Dokumentenpool auf PKOrg hoch.",
+          "title": "Digitalisierung"
+        },
+        "questions": {
+          "type": "boolean",
+          "description": "Sei am Tag der Notenklausur für Rückfragen erreichbar und trage den Termin in deine Agenda ein.",
+          "title": "Rückfragen"
+        },
+        "secrecy": {
+          "type": "boolean",
+          "description": "Denke an deine Schweigepflicht: Ausserhalb des Bewertungsverfahrens darf weder über Inhalt noch Bewertung der IPA gesprochen werden.",
+          "title": "Schweigepflicht"
+        },
+        "invoice": {
+          "type": "boolean",
+          "description": "Schliesse alle Arbeiten auf PKOrg ab, erledige die Signaturen und lade deine Dokumente hoch. Rechne danach deine Aufwände auf PKOrg ab.",
+          "title": "Abrechnung"
         }
       }
     }
