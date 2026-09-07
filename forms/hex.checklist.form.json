@@ -16,6 +16,42 @@
       "type": "string",
       "minLength": 5,
       "description": "Titel der Prüfung"
+    },
+    "preparation": {
+      "type": "object",
+      "properties": {
+        "selectionOfCandidate": {
+          "type": "boolean",
+          "description": "Wähle die IPA sorgfältig aus. Es ist optimal und wird von der verantwortlichen Fachkraft geschätzt, wenn du als Experte einen Bezug zum Thema der Arbeit hast. Beachte zudem die Ausstands-Regeln."
+        },
+        "engageInValidation": {
+          "type": "boolean",
+          "description": "Beteilige dich aktiv an der Validierung. Lies die Aufgabenstellung sorgfältig durch und überlege, ob du den Erfüllungsgrad und die Qualität der Facharbeit beurteilen kannst. Der Validierungsexperte ist dankbar für deine Hinweise im PKOrg-Validations-Dialog (nicht in der History). Beachte die Netiquette!"
+        },
+        "checkAvailability": {
+          "type": "boolean",
+          "description": "Bist du während der Durchführung der IPA verfügbar? Überprüfe ob die in der Planung der IPA aufgeführten Termine für dich passen und du nicht zBsp. durch Ferien abwesend bist. Das Verschieben der IPA ist keine Option."
+        }
+      }
+    },
+    "beforeStart": {
+      "type": "object",
+      "properties": {
+        "coordinateMeetings": {
+          "type": "object",
+          "description": "Vereinbare den 1. Besuchstermin mit der verantwortlichen Fachkraft und dem Kandidaten, am besten für den 2. oder 3. Tag der IPA. Vielleicht kannst du auch schon die weiteren Besuchstermine abmachen. Trage alle Besuchstermine in PKOrg ein. Berücksichtige dabei auch die Verfügbarkeit vom NEX.",
+          "properties": {
+            "completed": {
+              "type": "boolean",
+              "description": "Hast du die Termine für die IPA mit dem Kandidaten und den anderen Experten koordiniert?"
+            },
+            "comment": {
+              "type": "string",
+              "description": "Kommentar zu den Koordinationen"
+            }
+          }
+        }
+      }
     }
   },
   "required": [

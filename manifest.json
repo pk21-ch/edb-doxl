@@ -10,7 +10,8 @@
     },
     {
       "title": "HEX Prüfliste",
-      "schema": "./forms/hex.checklist.form.json"
+      "schema": "./forms/hex.checklist.form.json",
+      "uiSchema": "./forms/hex.checklist.ui.json"
     }
   ]
 }

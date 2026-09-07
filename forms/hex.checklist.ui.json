@@ -1,0 +1,52 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "label": "Hauptexperte/in",
+      "scope": "#/properties/expert"
+    },
+    {
+      "type": "Control",
+      "label": "Kandidat/in",
+      "scope": "#/properties/candidate"
+    },
+    {
+      "type": "Control",
+      "label": "Titel",
+      "scope": "#/properties/title"
+    },
+    {
+      "type": "Group",
+      "label": "Vorbereitung",
+      "elements": [
+        {
+          "type": "Control",
+          "label": "Auswahl des Kandidaten",
+          "scope": "#/properties/preparation/properties/selectionOfCandidate"
+        },
+        {
+          "type": "Control",
+          "label": "Beteiligung an der Validierung",
+          "scope": "#/properties/preparation/properties/engageInValidation"
+        },
+        {
+          "type": "Control",
+          "label": "Verfügbarkeit prüfen",
+          "scope": "#/properties/preparation/properties/checkAvailability"
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Vor dem Start der IPA",
+      "elements": [
+        {
+          "type": "Control",
+          "label": "Koordination der Besuchstermine",
+          "scope": "#/properties/beforeStart/properties/coordinateMeetings"
+        }
+      ]
+    }
+  ]
+}
